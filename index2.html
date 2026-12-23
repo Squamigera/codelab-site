@@ -1,0 +1,1657 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>КодЛаб — школа программирования для подростков 12–17 лет</title>
+  <meta name="description" content="Онлайн-школа программирования для подростков 12–17 лет. Python, JavaScript, GameDev, веб-разработка и другие направления. Запишитесь на бесплатный пробный урок." />
+  <style>
+    /* ============================================
+       БАЗОВЫЕ ПЕРЕМЕННЫЕ И СБРОС СТИЛЕЙ
+       ============================================ */
+    :root {
+      --bg-dark: #0a1530;
+      --bg-darker: #060d22;
+      --bg-card: #111d42;
+      --bg-card-hover: #172554;
+      --teal: #2dd4bf;
+      --teal-bright: #14f0d5;
+      --violet: #a78bfa;
+      --violet-bright: #c4b5fd;
+      --text-main: #e8ecf7;
+      --text-muted: #a5b0cf;
+      --border: rgba(167, 139, 250, 0.18);
+      --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.35);
+      --shadow-glow: 0 0 40px rgba(45, 212, 191, 0.25);
+      --radius: 16px;
+      --radius-sm: 10px;
+      --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      --font-stack: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 80px;
+    }
+
+    body {
+      font-family: var(--font-stack);
+      background: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(45, 212, 191, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 85% 80%, rgba(167, 139, 250, 0.08) 0%, transparent 40%);
+    }
+
+    a { color: inherit; text-decoration: none; }
+    ul { list-style: none; }
+    img { max-width: 100%; display: block; }
+    button, input, select, textarea { font-family: inherit; font-size: inherit; }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ============================================
+       ШАПКА САЙТА (STICKY HEADER)
+       ============================================ */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(10, 21, 48, 0.75);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 0;
+      gap: 20px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 22px;
+      letter-spacing: 0.5px;
+    }
+
+    .logo-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--teal) 0%, var(--violet) 100%);
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+      box-shadow: var(--shadow-glow);
+    }
+
+    .logo-text span {
+      background: linear-gradient(90deg, var(--teal-bright), var(--violet-bright));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .main-nav ul {
+      display: flex;
+      gap: 28px;
+    }
+
+    .main-nav a {
+      font-size: 15px;
+      color: var(--text-muted);
+      transition: color var(--transition);
+      position: relative;
+    }
+
+    .main-nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -6px;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--teal), var(--violet));
+      transition: width var(--transition);
+    }
+
+    .main-nav a:hover {
+      color: var(--text-main);
+    }
+
+    .main-nav a:hover::after {
+      width: 100%;
+    }
+
+    .header-cta {
+      display: inline-block;
+      padding: 10px 20px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--teal) 0%, var(--violet) 100%);
+      color: #0a1530;
+      font-weight: 700;
+      font-size: 14px;
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+
+    .header-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(45, 212, 191, 0.35);
+    }
+
+    .burger {
+      display: none;
+      width: 40px;
+      height: 40px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: transparent;
+      cursor: pointer;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .burger span {
+      width: 20px;
+      height: 2px;
+      background: var(--text-main);
+      border-radius: 2px;
+      transition: var(--transition);
+    }
+
+    /* ============================================
+       ГЛАВНЫЙ ЭКРАН (HERO)
+       ============================================ */
+    .hero {
+      padding: 80px 0 100px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before,
+    .hero::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.5;
+      z-index: 0;
+    }
+
+    .hero::before {
+      width: 380px;
+      height: 380px;
+      background: var(--teal);
+      top: -100px;
+      left: -100px;
+      opacity: 0.15;
+    }
+
+    .hero::after {
+      width: 420px;
+      height: 420px;
+      background: var(--violet);
+      bottom: -150px;
+      right: -120px;
+      opacity: 0.18;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(45, 212, 191, 0.1);
+      border: 1px solid rgba(45, 212, 191, 0.3);
+      color: var(--teal-bright);
+      font-size: 14px;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 {
+      font-size: clamp(34px, 5vw, 56px);
+      line-height: 1.1;
+      font-weight: 800;
+      margin-bottom: 20px;
+      letter-spacing: -0.5px;
+    }
+
+    .hero h1 .accent {
+      background: linear-gradient(90deg, var(--teal-bright), var(--violet-bright));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: 18px;
+      color: var(--text-muted);
+      margin-bottom: 36px;
+      max-width: 520px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 40px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 16px 32px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 16px;
+      cursor: pointer;
+      border: none;
+      transition: transform var(--transition), box-shadow var(--transition), background var(--transition);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--teal) 0%, var(--violet) 100%);
+      color: #0a1530;
+      box-shadow: 0 8px 24px rgba(45, 212, 191, 0.25);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 32px rgba(45, 212, 191, 0.4);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--text-main);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(167, 139, 250, 0.1);
+      border-color: var(--violet);
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+
+    .hero-stat-value {
+      font-size: 28px;
+      font-weight: 800;
+      background: linear-gradient(90deg, var(--teal-bright), var(--violet-bright));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-stat-label {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .hero-visual {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    .hero-card {
+      position: absolute;
+      background: rgba(17, 29, 66, 0.8);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: var(--shadow-soft);
+      animation: float 6s ease-in-out infinite;
+    }
+
+    .hero-card-1 {
+      top: 10%;
+      left: 0;
+      animation-delay: 0s;
+    }
+
+    .hero-card-2 {
+      top: 40%;
+      right: 0;
+      animation-delay: 1.5s;
+    }
+
+    .hero-card-3 {
+      bottom: 8%;
+      left: 12%;
+      animation-delay: 3s;
+    }
+
+    .hero-card .emoji {
+      font-size: 28px;
+      margin-bottom: 8px;
+    }
+
+    .hero-card-title {
+      font-weight: 700;
+      font-size: 15px;
+      margin-bottom: 4px;
+    }
+
+    .hero-card-sub {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-14px); }
+    }
+
+    /* ============================================
+       ОБЩИЕ СТИЛИ ДЛЯ СЕКЦИЙ
+       ============================================ */
+    .section {
+      padding: 90px 0;
+      position: relative;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 56px;
+    }
+
+    .section-label {
+      display: inline-block;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--teal-bright);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-size: clamp(28px, 4vw, 42px);
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 16px;
+      letter-spacing: -0.5px;
+    }
+
+    .section-subtitle {
+      font-size: 17px;
+      color: var(--text-muted);
+    }
+
+    /* ============================================
+       РАЗДЕЛ «О ШКОЛЕ»
+       ============================================ */
+    .about {
+      background: linear-gradient(180deg, transparent 0%, rgba(6, 13, 34, 0.5) 100%);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .about-text p {
+      color: var(--text-muted);
+      margin-bottom: 18px;
+      font-size: 16px;
+    }
+
+    .about-text p strong {
+      color: var(--text-main);
+    }
+
+    .about-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      text-align: center;
+      transition: transform var(--transition), border-color var(--transition);
+    }
+
+    .stat-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--teal);
+    }
+
+    .stat-number {
+      font-size: 42px;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--teal-bright), var(--violet-bright));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .stat-label {
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    /* ============================================
+       РАЗДЕЛ «ПРЕИМУЩЕСТВА»
+       ============================================ */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .feature-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 36px 28px;
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .feature-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--teal), var(--violet));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform var(--transition);
+    }
+
+    .feature-card:hover {
+      transform: translateY(-8px);
+      border-color: var(--violet);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .feature-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .feature-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(45, 212, 191, 0.15), rgba(167, 139, 250, 0.15));
+      display: grid;
+      place-items: center;
+      font-size: 32px;
+      margin-bottom: 20px;
+    }
+
+    .feature-title {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .feature-text {
+      color: var(--text-muted);
+      font-size: 15px;
+    }
+
+    /* ============================================
+       РАЗДЕЛ «НАПРАВЛЕНИЯ ОБУЧЕНИЯ»
+       ============================================ */
+    .courses {
+      background: linear-gradient(180deg, rgba(6, 13, 34, 0.5) 0%, transparent 100%);
+    }
+
+    .courses-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .course-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+    }
+
+    .course-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--teal);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .course-emoji {
+      font-size: 44px;
+      margin-bottom: 16px;
+    }
+
+    .course-title {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .course-desc {
+      color: var(--text-muted);
+      font-size: 14px;
+      margin-bottom: 20px;
+      flex-grow: 1;
+    }
+
+    .course-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 16px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 20px;
+    }
+
+    .course-meta-item {
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+    }
+
+    .course-meta-label {
+      color: var(--text-muted);
+    }
+
+    .course-meta-value {
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .course-price {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .course-price-value {
+      font-size: 22px;
+      font-weight: 800;
+      background: linear-gradient(90deg, var(--teal-bright), var(--violet-bright));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .course-price-unit {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .course-btn {
+      padding: 10px 18px;
+      font-size: 14px;
+      border-radius: 999px;
+      background: rgba(45, 212, 191, 0.15);
+      color: var(--teal-bright);
+      border: 1px solid rgba(45, 212, 191, 0.3);
+      cursor: pointer;
+      transition: background var(--transition), color var(--transition);
+    }
+
+    .course-btn:hover {
+      background: var(--teal);
+      color: #0a1530;
+    }
+
+    /* ============================================
+       РАЗДЕЛ «ОТЗЫВЫ»
+       ============================================ */
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .review-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px 28px;
+      transition: transform var(--transition), border-color var(--transition);
+      position: relative;
+    }
+
+    .review-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--violet);
+    }
+
+    .review-quote {
+      position: absolute;
+      top: 20px;
+      right: 24px;
+      font-size: 48px;
+      color: var(--violet);
+      opacity: 0.3;
+      line-height: 1;
+    }
+
+    .review-stars {
+      color: #fbbf24;
+      font-size: 16px;
+      margin-bottom: 16px;
+      letter-spacing: 2px;
+    }
+
+    .review-text {
+      color: var(--text-muted);
+      font-size: 15px;
+      margin-bottom: 24px;
+      font-style: italic;
+    }
+
+    .review-author {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .review-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--teal), var(--violet));
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+    }
+
+    .review-name {
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    .review-role {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* ============================================
+       РАЗДЕЛ «КОНТАКТЫ И ФОРМА ЗАПИСИ»
+       ============================================ */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 50px;
+      align-items: start;
+    }
+
+    .contact-info h3 {
+      font-size: 24px;
+      margin-bottom: 20px;
+    }
+
+    .contact-info p {
+      color: var(--text-muted);
+      margin-bottom: 28px;
+    }
+
+    .contact-list {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 15px;
+    }
+
+    .contact-item-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(45, 212, 191, 0.12);
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .contact-item-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .contact-item-value {
+      font-weight: 600;
+    }
+
+    .form-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 40px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .form-title {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .form-subtitle {
+      color: var(--text-muted);
+      font-size: 15px;
+      margin-bottom: 28px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: var(--text-main);
+    }
+
+    .form-input,
+    .form-select {
+      width: 100%;
+      padding: 14px 18px;
+      background: rgba(6, 13, 34, 0.6);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      color: var(--text-main);
+      font-size: 15px;
+      transition: border-color var(--transition), background var(--transition);
+    }
+
+    .form-input:focus,
+    .form-select:focus {
+      outline: none;
+      border-color: var(--teal);
+      background: rgba(6, 13, 34, 0.9);
+    }
+
+    .form-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .form-select {
+      appearance: none;
+      -webkit-appearance: none;
+      background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%23a5b0cf' d='M6 8L0 0h12z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 18px center;
+      padding-right: 44px;
+      cursor: pointer;
+    }
+
+    .form-submit {
+      width: 100%;
+      padding: 16px;
+      margin-top: 8px;
+    }
+
+    .form-note {
+      font-size: 12px;
+      color: var(--text-muted);
+      text-align: center;
+      margin-top: 16px;
+    }
+
+    .form-success {
+      display: none;
+      text-align: center;
+      padding: 20px;
+      background: rgba(45, 212, 191, 0.1);
+      border: 1px solid rgba(45, 212, 191, 0.3);
+      border-radius: var(--radius-sm);
+      color: var(--teal-bright);
+      margin-top: 16px;
+    }
+
+    .form-success.active {
+      display: block;
+    }
+
+    /* ============================================
+       ПОДВАЛ САЙТА
+       ============================================ */
+    .site-footer {
+      background: var(--bg-darker);
+      border-top: 1px solid var(--border);
+      padding: 50px 0 24px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+
+    .footer-brand p {
+      color: var(--text-muted);
+      font-size: 14px;
+      margin-top: 16px;
+      max-width: 300px;
+    }
+
+    .footer-col h4 {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 18px;
+      color: var(--text-main);
+    }
+
+    .footer-col ul {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer-col a {
+      color: var(--text-muted);
+      font-size: 14px;
+      transition: color var(--transition);
+    }
+
+    .footer-col a:hover {
+      color: var(--teal-bright);
+    }
+
+    .footer-socials {
+      display: flex;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .footer-social {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: rgba(167, 139, 250, 0.1);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      transition: background var(--transition), transform var(--transition);
+    }
+
+    .footer-social:hover {
+      background: rgba(45, 212, 191, 0.2);
+      transform: translateY(-3px);
+    }
+
+    .footer-bottom {
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* ============================================
+       АДАПТИВНАЯ ВЁРСТКА
+       ============================================ */
+    @media (max-width: 992px) {
+      .hero-inner { grid-template-columns: 1fr; gap: 40px; }
+      .hero-visual { max-width: 400px; }
+      .about-grid { grid-template-columns: 1fr; gap: 40px; }
+      .features-grid { grid-template-columns: 1fr 1fr; }
+      .courses-grid { grid-template-columns: 1fr 1fr; }
+      .reviews-grid { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; gap: 36px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      .section { padding: 70px 0; }
+      .hero { padding: 50px 0 70px; }
+
+      .main-nav,
+      .header-cta {
+        display: none;
+      }
+
+      .burger {
+        display: flex;
+      }
+
+      .main-nav.open {
+        display: block;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: rgba(10, 21, 48, 0.98);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border-bottom: 1px solid var(--border);
+        padding: 20px;
+      }
+
+      .main-nav.open ul {
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .main-nav.open a {
+        display: block;
+        padding: 10px 0;
+        font-size: 17px;
+      }
+
+      .hero-stats { gap: 24px; }
+      .hero-stat-value { font-size: 24px; }
+
+      .features-grid { grid-template-columns: 1fr; }
+      .courses-grid { grid-template-columns: 1fr; }
+      .about-stats { grid-template-columns: 1fr 1fr; }
+
+      .form-card { padding: 28px 22px; }
+
+      .footer-grid { grid-template-columns: 1fr; gap: 30px; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+    }
+
+    @media (max-width: 480px) {
+      .hero-actions { flex-direction: column; align-items: stretch; }
+      .btn { width: 100%; }
+      .about-stats { grid-template-columns: 1fr; }
+      .hero-card { padding: 14px 16px; }
+      .hero-card .emoji { font-size: 22px; }
+      .hero-card-title { font-size: 13px; }
+      .hero-card-sub { font-size: 11px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================
+       ШАПКА САЙТА
+       ============================================ -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="logo" aria-label="КодЛаб — на главную">
+        <span class="logo-mark">💻</span>
+        <span class="logo-text">Код<span>Лаб</span></span>
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="Главная навигация">
+        <ul>
+          <li><a href="#about">О школе</a></li>
+          <li><a href="#features">Преимущества</a></li>
+          <li><a href="#courses">Курсы</a></li>
+          <li><a href="#reviews">Отзывы</a></li>
+          <li><a href="#contact">Контакты</a></li>
+        </ul>
+      </nav>
+
+      <a href="#contact" class="header-cta">Пробный урок</a>
+
+      <button class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ============================================
+         ГЛАВНЫЙ ЭКРАН (HERO)
+         ============================================ -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-inner">
+        <div class="hero-content">
+          <span class="hero-badge">🚀 Набор на зимний поток открыт</span>
+          <h1 id="hero-title">
+            Программирование — <span class="accent">суперсила</span> современного подростка
+          </h1>
+          <p class="hero-subtitle">
+            Онлайн-школа «КодЛаб» учит создавать сайты, игры и приложения учеников 12–17 лет.
+            Живые преподаватели, реальные проекты и дружелюбная атмосфера.
+          </p>
+          <div class="hero-actions">
+            <a href="#contact" class="btn btn-primary">Записаться на пробный урок ✨</a>
+            <a href="#courses" class="btn btn-secondary">Смотреть курсы</a>
+          </div>
+          <div class="hero-stats">
+            <div>
+              <div class="hero-stat-value">5 000+</div>
+              <div class="hero-stat-label">учеников прошли обучение</div>
+            </div>
+            <div>
+              <div class="hero-stat-value">98%</div>
+              <div class="hero-stat-label">родителей рекомендуют нас</div>
+            </div>
+            <div>
+              <div class="hero-stat-value">7 лет</div>
+              <div class="hero-stat-label">на рынке EdTech</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="hero-card hero-card-1">
+            <div class="emoji">🐍</div>
+            <div class="hero-card-title">Python</div>
+            <div class="hero-card-sub">с нуля до первых проектов</div>
+          </div>
+          <div class="hero-card hero-card-2">
+            <div class="emoji">🎮</div>
+            <div class="hero-card-title">GameDev</div>
+            <div class="hero-card-sub">создай свою игру</div>
+          </div>
+          <div class="hero-card hero-card-3">
+            <div class="emoji">🌐</div>
+            <div class="hero-card-title">Web</div>
+            <div class="hero-card-sub">сайты и веб-приложения</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================
+         РАЗДЕЛ «О ШКОЛЕ»
+         ============================================ -->
+    <section class="section about" id="about" aria-labelledby="about-title">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-label">О школе</span>
+          <h2 class="section-title" id="about-title">Мы помогаем подросткам влюбиться в код</h2>
+          <p class="section-subtitle">
+            «КодЛаб» — это онлайн-школа, где сложные темы объясняют простым языком,
+            а каждый ученик получает поддержку наставника.
+          </p>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-text">
+            <p>
+              <strong>Школа «КодЛаб» работает с 2019 года.</strong>
+              Мы начинали как небольшой кружок для друзей, а сегодня к нам приходят
+              ученики из 40+ городов России и стран СНГ.
+            </p>
+            <p>
+              Наши преподаватели — практикующие разработчики из Яндекса, VK и студий геймдева.
+              Они знают, как увлечь подростка и превратить урок в приключение.
+            </p>
+            <p>
+              Мы не просто учим синтаксису — мы помогаем собрать <strong>портфолио из реальных проектов</strong>,
+              подготовиться к олимпиадам и поступлению в технические вузы.
+            </p>
+          </div>
+
+          <div class="about-stats">
+            <div class="stat-card">
+              <div class="stat-number">5 000+</div>
+              <div class="stat-label">выпускников</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-number">40+</div>
+              <div class="stat-label">преподавателей</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-number">12</div>
+              <div class="stat-label">направлений</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-number">98%</div>
+              <div class="stat-label">довольных родителей</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================
+         РАЗДЕЛ «ПРЕИМУЩЕСТВА»
+         ============================================ -->
+    <section class="section" id="features" aria-labelledby="features-title">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-label">Преимущества</span>
+          <h2 class="section-title" id="features-title">Почему подростки и родители выбирают нас</h2>
+          <p class="section-subtitle">
+            Три причины, по которым наши ученики остаются с нами надолго.
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card">
+            <div class="feature-icon">🎯</div>
+            <h3 class="feature-title">Живые преподаватели</h3>
+            <p class="feature-text">
+              Никаких записанных лекций. Занятия проходят в мини-группах до 8 человек
+              с практикующими разработчиками. Каждый ученик получает обратную связь.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">🛠️</div>
+            <h3 class="feature-title">Реальные проекты</h3>
+            <p class="feature-text">
+              С первого месяца ученики создают свои сайты, игры и боты.
+              К концу курса у каждого — портфолио из 3–5 готовых работ.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">🧭</div>
+            <h3 class="feature-title">Персональный трек</h3>
+            <p class="feature-text">
+              Куратор помогает выбрать направление, следит за прогрессом
+              и поддерживает связь с родителями. Никакой скуки и выгорания.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================
+         РАЗДЕЛ «НАПРАВЛЕНИЯ ОБУЧЕНИЯ»
+         ============================================ -->
+    <section class="section courses" id="courses" aria-labelledby="courses-title">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-label">Курсы</span>
+          <h2 class="section-title" id="courses-title">Направления обучения</h2>
+          <p class="section-subtitle">
+            6 актуальных курсов для подростков 12–17 лет.
+            Первый урок — бесплатно.
+          </p>
+        </div>
+
+        <div class="courses-grid">
+          <article class="course-card">
+            <div class="course-emoji">🐍</div>
+            <h3 class="course-title">Python с нуля</h3>
+            <p class="course-desc">Основы программирования, алгоритмы и первые проекты: игры, боты и анализ данных.</p>
+            <div class="course-meta">
+              <div class="course-meta-item">
+                <span class="course-meta-label">Возраст</span>
+                <span class="course-meta-value">12–14 лет</span>
+              </div>
+              <div class="course-meta-item">
+                <span class="course-meta-label">Длительность</span>
+                <span class="course-meta-value">9 месяцев</span>
+              </div>
+            </div>
+            <div class="course-price">
+              <div>
+                <div class="course-price-value">4 900 ₽</div>
+                <div class="course-price-unit">в месяц</div>
+              </div>
+              <button class="course-btn" data-course="Python с нуля">Записаться</button>
+            </div>
+          </article>
+
+          <article class="course-card">
+            <div class="course-emoji">🌐</div>
+            <h3 class="course-title">Веб-разработка</h3>
+            <p class="course-desc">HTML, CSS, JavaScript и React. Создаём адаптивные сайты и веб-приложения.</p>
+            <div class="course-meta">
+              <div class="course-meta-item">
+                <span class="course-meta-label">Возраст</span>
+                <span class="course-meta-value">13–17 лет</span>
+              </div>
+              <div class="course-meta-item">
+                <span class="course-meta-label">Длительность</span>
+                <span class="course-meta-value">10 месяцев</span>
+              </div>
+            </div>
+            <div class="course-price">
+              <div>
+                <div class="course-price-value">5 400 ₽</div>
+                <div class="course-price-unit">в месяц</div>
+              </div>
+              <button class="course-btn" data-course="Веб-разработка">Записаться</button>
+            </div>
+          </article>
+
+          <article class="course-card">
+            <div class="course-emoji">🎮</div>
+            <h3 class="course-title">GameDev на Unity</h3>
+            <p class="course-desc">Разработка 2D и 3D игр: механики, физика, анимации и публикация в Steam.</p>
+            <div class="course-meta">
+              <div class="course-meta-item">
+                <span class="course-meta-label">Возраст</span>
+                <span class="course-meta-value">13–17 лет</span>
+              </div>
+              <div class="course-meta-item">
+                <span class="course-meta-label">Длительность</span>
+                <span class="course-meta-value">12 месяцев</span>
+              </div>
+            </div>
+            <div class="course-price">
+              <div>
+                <div class="course-price-value">5 900 ₽</div>
+                <div class="course-price-unit">в месяц</div>
+              </div>
+              <button class="course-btn" data-course="GameDev на Unity">Записаться</button>
+            </div>
+          </article>
+
+          <article class="course-card">
+            <div class="course-emoji">📱</div>
+            <h3 class="course-title">Мобильная разработка</h3>
+            <p class="course-desc">Создаём приложения для iOS и Android на Flutter. От идеи до публикации в сторе.</p>
+            <div class="course-meta">
+              <div class="course-meta-item">
+                <span class="course-meta-label">Возраст</span>
+                <span class="course-meta-value">14–17 лет</span>
+              </div>
+              <div class="course-meta-item">
+                <span class="course-meta-label">Длительность</span>
+                <span class="course-meta-value">11 месяцев</span>
+              </div>
+            </div>
+            <div class="course-price">
+              <div>
+                <div class="course-price-value">5 700 ₽</div>
+                <div class="course-price-unit">в месяц</div>
+              </div>
+              <button class="course-btn" data-course="Мобильная разработка">Записаться</button>
+            </div>
+          </article>
+
+          <article class="course-card">
+            <div class="course-emoji">🤖</div>
+            <h3 class="course-title">Искусственный интеллект</h3>
+            <p class="course-desc">Знакомство с ML, нейросетями и компьютерным зрением. Пишем собственных ботов.</p>
+            <div class="course-meta">
+              <div class="course-meta-item">
+                <span class="course-meta-label">Возраст</span>
+                <span class="course-meta-value">15–17 лет</span>
+              </div>
+              <div class="course-meta-item">
+                <span class="course-meta-label">Длительность</span>
+                <span class="course-meta-value">9 месяцев</span>
+              </div>
+            </div>
+            <div class="course-price">
+              <div>
+                <div class="course-price-value">6 200 ₽</div>
+                <div class="course-price-unit">в месяц</div>
+              </div>
+              <button class="course-btn" data-course="Искусственный интеллект">Записаться</button>
+            </div>
+          </article>
+
+          <article class="course-card">
+            <div class="course-emoji">🎨</div>
+            <h3 class="course-title">Роблокс-разработка</h3>
+            <p class="course-desc">Создаём собственные миры и игры в Roblox Studio на языке Lua. Идеальный старт.</p>
+            <div class="course-meta">
+              <div class="course-meta-item">
+                <span class="course-meta-label">Возраст</span>
+                <span class="course-meta-value">12–14 лет</span>
+              </div>
+              <div class="course-meta-item">
+                <span class="course-meta-label">Длительность</span>
+                <span class="course-meta-value">6 месяцев</span>
+              </div>
+            </div>
+            <div class="course-price">
+              <div>
+                <div class="course-price-value">4 500 ₽</div>
+                <div class="course-price-unit">в месяц</div>
+              </div>
+              <button class="course-btn" data-course="Роблокс-разработка">Записаться</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================
+         РАЗДЕЛ «ОТЗЫВЫ»
+         ============================================ -->
+    <section class="section" id="reviews" aria-labelledby="reviews-title">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-label">Отзывы</span>
+          <h2 class="section-title" id="reviews-title">Что говорят ученики и родители</h2>
+          <p class="section-subtitle">
+            Более 5 000 семей уже выбрали «КодЛаб». Вот несколько историй.
+          </p>
+        </div>
+
+        <div class="reviews-grid">
+          <article class="review-card">
+            <div class="review-quote">“</div>
+            <div class="review-stars">★★★★★</div>
+            <p class="review-text">
+              Сын занимается уже полгода на курсе по Python. Сам, без напоминаний,
+              садится за уроки! Недавно показал мне собственного Telegram-бота — я в шоке.
+            </p>
+            <div class="review-author">
+              <div class="review-avatar">👩</div>
+              <div>
+                <div class="review-name">Елена, мама Артёма</div>
+                <div class="review-role">ученик, 13 лет</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="review-card">
+            <div class="review-quote">“</div>
+            <div class="review-stars">★★★★★</div>
+            <p class="review-text">
+              Преподаватели объясняют так, что даже я, взрослый дядя, многое понял.
+              А главное — у меня уже есть своя игра в Steam, в неё играют друзья!
+            </p>
+            <div class="review-author">
+              <div class="review-avatar">🧑</div>
+              <div>
+                <div class="review-name">Максим</div>
+                <div class="review-role">ученик, 16 лет</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="review-card">
+            <div class="review-quote">“</div>
+            <div class="review-stars">★★★★★</div>
+            <p class="review-text">
+              Дочь прошла курс веб-разработки и теперь делает сайты для школьного театра.
+              Куратор всегда на связи, отчёты приходят регулярно. Мы очень довольны.
+            </p>
+            <div class="review-author">
+              <div class="review-avatar">👨</div>
+              <div>
+                <div class="review-name">Дмитрий, папа Софии</div>
+                <div class="review-role">ученица, 15 лет</div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================
+         РАЗДЕЛ «КОНТАКТЫ И ФОРМА ЗАПИСИ»
+         ============================================ -->
+    <section class="section" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-label">Запись</span>
+          <h2 class="section-title" id="contact-title">Запишитесь на бесплатный пробный урок</h2>
+          <p class="section-subtitle">
+            Оставьте заявку — куратор свяжется с вами в течение 15 минут
+            и подберёт удобное время.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-info">
+            <h3>Свяжитесь с нами</h3>
+            <p>Мы на связи 7 дней в неделю с 9:00 до 22:00 по Москве. Отвечаем быстро и по делу.</p>
+
+            <div class="contact-list">
+              <div class="contact-item">
+                <div class="contact-item-icon">📞</div>
+                <div>
+                  <div class="contact-item-label">Телефон</div>
+                  <div class="contact-item-value">+7 (800) 555-35-35</div>
+                </div>
+              </div>
+              <div class="contact-item">
+                <div class="contact-item-icon">✉️</div>
+                <div>
+                  <div class="contact-item-label">E-mail</div>
+                  <div class="contact-item-value">hello@codelab.school</div>
+                </div>
+              </div>
+              <div class="contact-item">
+                <div class="contact-item-icon">💬</div>
+                <div>
+                  <div class="contact-item-label">Telegram</div>
+                  <div class="contact-item-value">@codelab_school</div>
+                </div>
+              </div>
+              <div class="contact-item">
+                <div class="contact-item-icon">🕐</div>
+                <div>
+                  <div class="contact-item-label">Режим работы</div>
+                  <div class="contact-item-value">Ежедневно, 9:00–22:00 МСК</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <form class="form-card" id="signupForm" novalidate>
+            <h3 class="form-title">Заявка на пробный урок</h3>
+            <p class="form-subtitle">Урок проходит онлайн, бесплатно и ни к чему не обязывает.</p>
+
+            <div class="form-group">
+              <label class="form-label" for="name">Имя ученика</label>
+              <input class="form-input" type="text" id="name" name="name" placeholder="Например, Александр" required />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="phone">Телефон родителя</label>
+              <input class="form-input" type="tel" id="phone" name="phone" placeholder="+7 (___) ___-__-__" required />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="course">Выберите курс</label>
+              <select class="form-select" id="course" name="course" required>
+                <option value="">— выберите направление —</option>
+                <option value="Python с нуля">Python с нуля</option>
+                <option value="Веб-разработка">Веб-разработка</option>
+                <option value="GameDev на Unity">GameDev на Unity</option>
+                <option value="Мобильная разработка">Мобильная разработка</option>
+                <option value="Искусственный интеллект">Искусственный интеллект</option>
+                <option value="Роблокс-разработка">Роблокс-разработка</option>
+              </select>
+            </div>
+
+            <button type="submit" class="btn btn-primary form-submit">Записаться бесплатно 🚀</button>
+
+            <p class="form-note">
+              Нажимая кнопку, вы соглашаетесь с обработкой персональных данных.
+            </p>
+
+            <div class="form-success" id="formSuccess">
+              ✅ Спасибо! Мы свяжемся с вами в течение 15 минут.
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================================
+       ПОДВАЛ САЙТА
+       ============================================ -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#top" class="logo">
+            <span class="logo-mark">💻</span>
+            <span class="logo-text">Код<span>Лаб</span></span>
+          </a>
+          <p>Онлайн-школа программирования для подростков 12–17 лет. Учим создавать будущее.</p>
+          <div class="footer-socials">
+            <a href="#" class="footer-social" aria-label="Telegram">✈️</a>
+            <a href="#" class="footer-social" aria-label="ВКонтакте">💬</a>
+            <a href="#" class="footer-social" aria-label="YouTube">▶️</a>
+            <a href="#" class="footer-social" aria-label="Дзен">📰</a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Курсы</h4>
+          <ul>
+            <li><a href="#courses">Python</a></li>
+            <li><a href="#courses">Веб-разработка</a></li>
+            <li><a href="#courses">GameDev</a></li>
+            <li><a href="#courses">Мобильная разработка</a></li>
+            <li><a href="#courses">Искусственный интеллект</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Школа</h4>
+          <ul>
+            <li><a href="#about">О нас</a></li>
+            <li><a href="#features">Преимущества</a></li>
+            <li><a href="#reviews">Отзывы</a></li>
+            <li><a href="#contact">Контакты</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Контакты</h4>
+          <ul>
+            <li><a href="tel:+78005553535">+7 (800) 555-35-35</a></li>
+            <li><a href="mailto:hello@codelab.school">hello@codelab.school</a></li>
+            <li><a href="#">Telegram: @codelab_school</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>© 2019–2026 «КодЛаб». Все права защищены.</div>
+        <div>
+          <a href="#">Политика конфиденциальности</a> · <a href="#">Оферта</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================================
+       MINIMAL JS: МЕНЮ И ФОРМА
+       ============================================ -->
+  <script>
+    (function () {
+      // Мобильное меню
+      var burger = document.getElementById('burger');
+      var nav = document.getElementById('mainNav');
+
+      burger.addEventListener('click', function () {
+        var isOpen = nav.classList.toggle('open');
+        burger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      });
+
+      // Закрытие меню по клику на ссылку
+      nav.addEventListener('click', function (e) {
+        if (e.target.tagName === 'A') {
+          nav.classList.remove('open');
+          burger.setAttribute('aria-expanded', 'false');
+        }
+      });
+
+      // Кнопки «Записаться» в карточках курсов — подставляют курс в форму
+      var courseButtons = document.querySelectorAll('.course-btn');
+      var courseSelect = document.getElementById('course');
+      courseButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var courseName = btn.getAttribute('data-course');
+          if (courseSelect) {
+            courseSelect.value = courseName;
+          }
+          var contactSection = document.getElementById('contact');
+          if (contactSection) {
+            contactSection.scrollIntoView({ behavior: 'smooth' });
+            setTimeout(function () {
+              var nameInput = document.getElementById('name');
+              if (nameInput) nameInput.focus();
+            }, 600);
+          }
+        });
+      });
+
+      // Простая валидация формы
+      var form = document.getElementById('signupForm');
+      var success = document.getElementById('formSuccess');
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var name = form.name.value.trim();
+        var phone = form.phone.value.trim();
+        var course = form.course.value;
+
+        if (!name || !phone || !course) {
+          alert('Пожалуйста, заполните все поля формы.');
+          return;
+        }
+
+        // Имитация отправки
+        success.classList.add('active');
+        form.reset();
+        setTimeout(function () {
+          success.classList.remove('active');
+        }, 6000);
+      });
+    })();
+  </script>
+
+</body>
+</html>
