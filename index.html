@@ -126,6 +126,11 @@ footer{background:#070e22;padding:48px 0 28px;border-top:1px solid var(--line)}
 .foot a:hover{color:var(--teal)}
 .copy{margin-top:32px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:.88rem}
 
+/* ===== Кнопка «Наверх» ===== */
+.to-top{position:fixed;right:24px;bottom:24px;z-index:70;width:52px;height:52px;border:none;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--violet));color:#071026;font-size:1.5rem;font-weight:700;cursor:pointer;box-shadow:0 10px 26px rgba(0,0,0,.4);opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .25s,transform .25s,visibility .25s}
+.to-top.show{opacity:1;visibility:visible;transform:none}
+.to-top:hover{transform:translateY(-3px)}
+
 /* ===== Адаптив ===== */
 @media (max-width:900px){
   .hero-grid,.about-grid,.contact-grid{grid-template-columns:1fr}
@@ -329,6 +334,8 @@ footer{background:#070e22;padding:48px 0 28px;border-top:1px solid var(--line)}
   </div>
 </footer>
 
+<button type="button" class="to-top" id="toTop" aria-label="Наверх">↑</button>
+
 <!-- ===== Скрипт: меню, выбор курса, проверка формы ===== -->
 <script>
   // Бургер-меню
@@ -369,6 +376,11 @@ footer{background:#070e22;padding:48px 0 28px;border-top:1px solid var(--line)}
   window.addEventListener('resize', () => {
     if (window.innerWidth > 768 && isMenuOpen()) setMenu(false);
   });
+
+  // Кнопка «Наверх»: появляется после прокрутки первого экрана
+  const toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', () => toTop.classList.toggle('show', window.scrollY > 600));
+  toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 
   // Подстановка курса из карточки в форму
   document.querySelectorAll('[data-course]').forEach(btn => {
