@@ -91,6 +91,7 @@ nav a:hover{color:var(--teal)}
 .price{margin:auto 0 16px;padding-top:12px;font-size:1.5rem;font-weight:800;color:var(--teal)}
 .price small{font-size:.85rem;font-weight:400;color:var(--muted)}
 .course .btn{text-align:center}
+.course-img{display:block;width:calc(100% + 56px);max-width:none;height:170px;margin:-28px -28px 18px;object-fit:cover;border-radius:var(--radius) var(--radius) 0 0;border-bottom:1px solid var(--line)}
 .badge{position:absolute;top:16px;right:16px;background:var(--violet);color:#071026;font-size:.78rem;font-weight:700;padding:4px 12px;border-radius:999px}
 
 /* ===== 6. Отзывы ===== */
@@ -240,17 +241,17 @@ footer{background:#070e22;padding:48px 0 28px;border-top:1px solid var(--line)}
     <h2>Направления обучения</h2>
     <p class="lead">Выберите курс по интересам. Если сомневаетесь — подскажем на пробном уроке.</p>
     <div class="grid-3 courses-grid">
-      <article class="card course"><span class="icon">🐍</span><h3>Python для начинающих</h3><p>Основы языка, мини-игры и телеграм-бот.</p>
+      <article class="card course"><img class="course-img" src="images/python-code.jpg" alt="Код игры «Угадай число» на Python" loading="lazy"><h3>Python для начинающих</h3><p>Основы языка, мини-игры и телеграм-бот.</p>
         <div class="meta"><span class="tag">12–15 лет</span><span class="tag">6 месяцев</span></div>
         <div class="price">3 490 ₽ <small>/ месяц</small></div>
         <a href="#contacts" class="btn btn-ghost" data-course="Python для начинающих">Записаться</a></article>
 
-      <article class="card course"><span class="badge">Популярное</span><span class="icon">🌐</span><h3>Веб-разработка</h3><p>HTML, CSS и JavaScript: свой сайт-портфолио.</p>
+      <article class="card course"><span class="badge">Популярное</span><img class="course-img" src="images/web-portfolio.jpg" alt="Сайт-портфолио, сделанный учеником" loading="lazy"><h3>Веб-разработка</h3><p>HTML, CSS и JavaScript: свой сайт-портфолио.</p>
         <div class="meta"><span class="tag">13–17 лет</span><span class="tag">8 месяцев</span></div>
         <div class="price">3 990 ₽ <small>/ месяц</small></div>
         <a href="#contacts" class="btn btn-primary" data-course="Веб-разработка">Записаться</a></article>
 
-      <article class="card course"><span class="icon">🎮</span><h3>Создание игр</h3><p>Scratch и Unity: от идеи до готовой игры.</p>
+      <article class="card course"><img class="course-img" src="images/game-level.jpg" alt="Уровень игры-платформера" loading="lazy"><h3>Создание игр</h3><p>Scratch и Unity: от идеи до готовой игры.</p>
         <div class="meta"><span class="tag">12–16 лет</span><span class="tag">7 месяцев</span></div>
         <div class="price">4 290 ₽ <small>/ месяц</small></div>
         <a href="#contacts" class="btn btn-ghost" data-course="Создание игр">Записаться</a></article>
